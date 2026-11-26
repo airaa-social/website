@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2F6BFF">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Contact · airaa</title>
+<meta name="description" content="Get in touch with airaa for a free sample week of social media posts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>ai</b>raa</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a class="cta" href="contact.html" aria-current="page">Contact</a></li></ul>
+  </div>
+</nav>
+<header class="band page-hero">
+  <div class="wrap">
+    <h1>Let's talk</h1>
+    <p>Tell us about your business and we'll get back to you, usually within a day. Ask about a free sample week.</p>
+  </div>
+</header>
+
+<section class="band soft">
+  <div class="wrap split" style="align-items:start">
+    <form id="enquiry">
+      <label>Your name <input name="name" autocomplete="name" required></label>
+      <label>Business name <input name="business" autocomplete="organization" required></label>
+      <label>Phone (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Type of business
+        <select name="type">
+          <option>Barber</option><option>Café or restaurant</option><option>Salon or beauty</option><option>Gym or fitness</option><option>Takeaway</option><option>Trade</option><option>Shop</option><option>Other</option>
+        </select>
+      </label>
+      <label>What would you like help with? <textarea name="message"></textarea></label>
+      <button class="btn blue" type="submit">Send by email</button>
+      <p class="small" style="margin-top:0">This opens your email app with your message ready to send to hello@airaa.co.uk.</p>
+    </form>
+    <div>
+      <h2>Other ways to reach us</h2>
+      <ul class="contact-list" style="margin-top:24px">
+        <li><span>Email</span><a href="mailto:hello@airaa.co.uk">hello@airaa.co.uk</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/airaa.social/">@airaa.social</a></li>
+        <li><span>Based in</span>Bradford, West Yorkshire</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span><strong style="color:#fff">airaa</strong> · Social media for local businesses · Bradford, West Yorkshire</span>
+    <span><a href="mailto:hello@airaa.co.uk">hello@airaa.co.uk</a><a href="https://www.instagram.com/airaa.social/">Instagram</a><span id="yr"></span></span>
+  </div>
+</footer>
+<script>
+{
+  const y=document.getElementById('yr');
+  if(y)y.textContent='© '+new Date().getFullYear()+' airaa';
+  const f=document.getElementById('enquiry');
+  if(f)f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=new FormData(f);
+    const body=`Name: ${d.get('name')}
+Business: ${d.get('business')}
+Phone: ${d.get('phone')||'-'}
+Type: ${d.get('type')}
+
+${d.get('message')||''}`;
+    location.href='mailto:hello@airaa.co.uk?subject='+encodeURIComponent('Enquiry from '+d.get('business'))+'&body='+encodeURIComponent(body);
+  });
+  const g=document.getElementById('grid');
+  if(g){
+    const posts=[['t1','Social media, sorted.'],['t2','New in this week'],['t3','Book your slot'],['t2','Open 6 days'],['t3','Fresh look'],['t1','Thank you, Bradford'],['t3','Behind the scenes'],['t1','This week only'],['t2','Meet the team']];
+    g.innerHTML=posts.map(([c,t],i)=>`<div class="tile ${c}" style="animation-delay:${i*90}ms">${t}</div>`).join('');
+  }
+}
+</script>
+</body>
+</html>
